@@ -673,3 +673,198 @@
             </div>
 
         </section>
+
+         <!-- ==================== PAUSE SCREEN ==================== -->
+
+        <section id="pauseScreen"
+                 class="modal-overlay"
+                 hidden>
+
+            <div class="modal-content pause-content">
+
+                <div class="pause-icon">Ⅱ</div>
+
+                <h2>GAME PAUSED</h2>
+
+                <p>Take a quick break!</p>
+
+                <button id="resumeBtn">
+                    RESUME SHIFT
+                </button>
+
+                <button id="pauseRestartBtn">
+                    RESTART SHIFT
+                </button>
+
+                <button id="pauseMenuBtn">
+                    MAIN MENU
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== GAME OVER ==================== -->
+
+        <section id="gameOver"
+                 class="modal-overlay"
+                 hidden>
+
+            <div class="modal-content game-over-content">
+
+                <div class="result-icon" id="resultIcon">
+                    🏆
+                </div>
+
+                <h2 id="resultTitle">
+                    SHIFT COMPLETED!
+                </h2>
+
+                <p id="resultMessage">
+                    Great work at the canteen!
+                </p>
+
+
+                <!-- Final Results -->
+
+                <div class="result-stats">
+
+                    <div class="result-box">
+
+                        <span>CUSTOMERS SERVED</span>
+
+                        <h3 id="finalScore">0</h3>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <span>WALK-OUTS</span>
+
+                        <h3 id="finalMissed">0</h3>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <span>WRONG ORDERS</span>
+
+                        <h3 id="finalWrong">0</h3>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <span>ACCURACY</span>
+
+                        <h3 id="finalAccuracy">0%</h3>
+
+                    </div>
+
+                </div>
+
+                <div class="result-controls">
+
+                    <button id="playAgainBtn">
+                        PLAY AGAIN
+                    </button>
+
+                    <button id="resultMenuBtn">
+                        MAIN MENU
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== CUSTOMER TEMPLATE ==================== -->
+
+        <template id="customerTemplate">
+
+            <div class="customer">
+
+                <!-- Food Order Bubble -->
+
+                <div class="order-bubble">
+
+                    <span class="customer-order-icon"></span>
+
+                </div>
+
+                <!-- Customer Patience -->
+
+                <div class="customer-patience">
+
+                    <div class="customer-patience-fill"></div>
+
+                </div>
+
+                <!-- Pixel Art Character -->
+
+                <div class="customer-character">
+
+                    <div class="customer-hair"></div>
+
+                    <div class="customer-head">
+
+                        <div class="customer-eye left-eye"></div>
+                        <div class="customer-eye right-eye"></div>
+                        <div class="customer-mouth"></div>
+
+                    </div>
+
+                    <div class="customer-body">
+
+                        <div class="customer-arm left-arm"></div>
+                        <div class="customer-arm right-arm"></div>
+
+                        <div class="customer-bag"></div>
+
+                    </div>
+
+                    <div class="customer-legs">
+
+                        <div class="customer-leg left-leg"></div>
+                        <div class="customer-leg right-leg"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="customer-shadow"></div>
+
+                <!-- Customer Queue Number -->
+
+                <span class="customer-number">
+                    #000
+                </span>
+
+            </div>
+
+        </template>
+
+
+    </main>
+
+    <!-- ==================== SCRIPTS ==================== -->
+
+    <!-- jQuery -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Queue Data Structure -->
+
+   <script src="js/queue.js"></script>
+
+    <!-- Game Logic -->
+
+    <script src="js/players.js"></script>
+    <script src="js/game.js"></script>
+
+</body>
+
+</html>
