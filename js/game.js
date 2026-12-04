@@ -294,22 +294,22 @@ $(document).ready(function () {
     // 09. RENDER CUSTOMER QUEUE
     // ========================================
     
-        const LINE_SLOTS = MAX_QUEUE;   // 6 spots in line (Fred's MAX_QUEUE)
-    const WALK_MS = 550;            // same as CSS "transition: left 0.55s" on .customer
+    const LINE_SLOTS = MAX_QUEUE;  
+    const WALK_MS = 550;            
 
-    // 7 -> "#007"
+    //Place Holder
     function padNumber(n) {
         return "#" + String(n).padStart(3, "0");
     }
 
-    // Copy the <template> in index.html and fill it with this customer's info
+    // Fill Customer's Info
     function buildCustomer(customer) {
         const $el = $($("#customerTemplate").html().trim());
 
         $el.find(".customer-order-icon").text(customer.food.icon).attr("title", customer.food.name);
         $el.find(".customer-number").text(padNumber(customer.id));
 
-        // Random colours from section 05 (CSS uses these variables)
+        // Random colours from section 5
         $el.css("--shirt-color", customer.shirtColor);
         $el.css("--hair-color", customer.hairColor);
         $el.css("--skin-color", customer.skinColor);
@@ -317,7 +317,7 @@ $(document).ready(function () {
         return $el;
     }
 
-    // Slide a customer to a spot in line (0 = FRONT, at the counter)
+    // Slide a customer to a spot in line 
     function walkTo($el, index) {
         $el.addClass("walking").css("left", (index * 100 / LINE_SLOTS) + "%");
 
@@ -329,9 +329,9 @@ $(document).ready(function () {
 
     // Make the screen match the queue
     function renderQueue(action) {
-        const customers = queue.getItems();   // copy of the line, front first
+        const customers = queue.getItems(); 
 
-        // 1. Remove customers who are no longer in the queue
+        // Remove customers who are no longer in the queue
         customerNodes.forEach(function (node, id) {
             const stillInLine = customers.some(function (c) { return c.id === id; });
 
@@ -346,22 +346,22 @@ $(document).ready(function () {
             }
         });
 
-        // 2. Draw new customers, and move everyone to their spot
+        // Draw new customers, and move everyone to their spot
         customers.forEach(function (customer, index) {
             let node = customerNodes.get(customer.id);
 
-            // New customer? Build them. CSS starts them at left: 100% (the door side)
+            // When new customer, build them
             if (!node) {
                 const $new = buildCustomer(customer);
                 $("#customerQueue").append($new);
-                node = $new[0];                        // raw element, Fred uses node.classList
+                node = $new[0];                        
                 customerNodes.set(customer.id, node);
             }
 
             const $el = $(node);
             $el.toggleClass("is-front", index === 0);
 
-            // Only walk if their spot changed. Wait one frame so new ones walk in
+            // Walk when spot changed, wait before new walks in
             if ($el.data("slot") !== index) {
                 $el.data("slot", index);
                 requestAnimationFrame(function () { walkTo($el, index); });
@@ -604,6 +604,20 @@ if (score >= TARGET_SCORE) {
     // 15. UPDATE GAME INTERFACE
     // ========================================
 
+    const IMPATIENT_AT = 0.5;   
+    const ANGRY_AT = 0.25;    
+
+    // Refresh screen
+    function updateUI() {
+        $("#score").text(score + "/" + TARGET_SCORE);
+        $("#timer").text(formatTime(timeLeft));
+        $("#queueCount").text(queue.getItems().length);
+        $("#missed").text(String(missed).padStart(2, "0"));
+
+        updateOrderPanel();
+        updatePatienceBars();
+    }
+
     // ========================================
     // 16. FORMAT GAME TIMER
     // ========================================
@@ -619,9 +633,54 @@ if (score >= TARGET_SCORE) {
     // 17. UPDATE CURRENT ORDER
     // ========================================
 
+    // Current Order Pannel
+    function updateOrderPanel() {
+        const front = queue.peek();
+
+        if (!front) {
+            $("#orderNumber").text("#---");
+            $("#orderIcon").text("🍽️");
+            $("#orderName").text("No Customer");
+            $("#orderStatus").text("Waiting for customers...");
+            $("#currentPatience").css({ width: "0%", background: "" });
+            return;
+        }
+
+        const left = front.patience / front.maxPatience;   // 1 = full, 0 = walks out
+
+        $("#orderNumber").text(padNumber(front.id));
+        $("#orderIcon").text(front.food.icon);
+        $("#orderName").text(front.food.name);
+        $("#orderStatus").text(
+            left < ANGRY_AT ? "Hurry! About to walk out!" :
+            left < IMPATIENT_AT ? "Getting impatient..." :
+            "Ready to order"
+        );
+        $("#currentPatience").css({
+            width: (left * 100) + "%",
+            background: left < ANGRY_AT ? "var(--danger)" :
+                        left < IMPATIENT_AT ? "var(--gold)" : ""   // "" = normal green
+        });
+    }
+
     // ========================================
     // 18. UPDATE CUSTOMER PATIENCE BARS
     // ========================================
+
+     //Update Patience Bars
+    function updatePatienceBars() {
+        queue.getItems().forEach(function (customer) {
+            const node = customerNodes.get(customer.id);
+            if (!node) return;  
+
+            const $el = $(node);
+            const left = customer.patience / customer.maxPatience;
+
+            $el.find(".customer-patience-fill").css("width", (left * 100) + "%");
+            $el.toggleClass("impatient", left < IMPATIENT_AT && left >= ANGRY_AT);
+            $el.toggleClass("angry", left < ANGRY_AT);
+        });
+    }
 
     // ========================================
     // 19. COUNTER MESSAGES
