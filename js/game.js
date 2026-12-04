@@ -294,6 +294,80 @@ $(document).ready(function () {
     // 09. RENDER CUSTOMER QUEUE
     // ========================================
     
+        const LINE_SLOTS = MAX_QUEUE;   // 6 spots in line (Fred's MAX_QUEUE)
+    const WALK_MS = 550;            // same as CSS "transition: left 0.55s" on .customer
+
+    // 7 -> "#007"
+    function padNumber(n) {
+        return "#" + String(n).padStart(3, "0");
+    }
+
+    // Copy the <template> in index.html and fill it with this customer's info
+    function buildCustomer(customer) {
+        const $el = $($("#customerTemplate").html().trim());
+
+        $el.find(".customer-order-icon").text(customer.food.icon).attr("title", customer.food.name);
+        $el.find(".customer-number").text(padNumber(customer.id));
+
+        // Random colours from section 05 (CSS uses these variables)
+        $el.css("--shirt-color", customer.shirtColor);
+        $el.css("--hair-color", customer.hairColor);
+        $el.css("--skin-color", customer.skinColor);
+
+        return $el;
+    }
+
+    // Slide a customer to a spot in line (0 = FRONT, at the counter)
+    function walkTo($el, index) {
+        $el.addClass("walking").css("left", (index * 100 / LINE_SLOTS) + "%");
+
+        clearTimeout($el.data("walkTimer"));
+        $el.data("walkTimer", setTimeout(function () {
+            $el.removeClass("walking");
+        }, WALK_MS));
+    }
+
+    // Make the screen match the queue
+    function renderQueue(action) {
+        const customers = queue.getItems();   // copy of the line, front first
+
+        // 1. Remove customers who are no longer in the queue
+        customerNodes.forEach(function (node, id) {
+            const stillInLine = customers.some(function (c) { return c.id === id; });
+
+            if (!stillInLine) {
+                const $el = $(node);
+                const leaveAnimation = (action === "served") ? "served" : "leaving";
+
+                $el.removeClass("walking is-front").addClass("departing " + leaveAnimation);
+                setTimeout(function () { $el.remove(); }, 400);   // animation is 0.4s
+
+                customerNodes.delete(id);
+            }
+        });
+
+        // 2. Draw new customers, and move everyone to their spot
+        customers.forEach(function (customer, index) {
+            let node = customerNodes.get(customer.id);
+
+            // New customer? Build them. CSS starts them at left: 100% (the door side)
+            if (!node) {
+                const $new = buildCustomer(customer);
+                $("#customerQueue").append($new);
+                node = $new[0];                        // raw element, Fred uses node.classList
+                customerNodes.set(customer.id, node);
+            }
+
+            const $el = $(node);
+            $el.toggleClass("is-front", index === 0);
+
+            // Only walk if their spot changed. Wait one frame so new ones walk in
+            if ($el.data("slot") !== index) {
+                $el.data("slot", index);
+                requestAnimationFrame(function () { walkTo($el, index); });
+            }
+        });
+    }
 
     //trabaho ni fred(10-13)
     // ========================================
