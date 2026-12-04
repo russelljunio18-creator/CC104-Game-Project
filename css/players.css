@@ -1,4 +1,4 @@
-/* Player selection: compatible with the existing Canteen Rush stylesheet. */
+
 #rushPlayerSelect { z-index: 210; }
 #rushPlayerSelect .rush-player-panel { max-width: 700px; text-align: center; }
 .rush-player-panel .rush-kicker { color: #d6b775; letter-spacing: 3px; font-size: 11px; margin-bottom: 12px; }
@@ -24,7 +24,7 @@
 #rushPlayerSelect .rush-back { background: #526750; padding: 10px 20px; }
 .rush-player-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; margin-top: 8px; border: 2px solid #81946c; color: #ffe3a7; background: #22382b; font-size: 12px; }
 .rush-player-badge img { width: 27px; height: 30px; object-fit: contain; }
-/* Keep the original CSS cashier body; substitute the photo for its original head. */
+
 .cashier.rush-personalized .cashier-hair, .cashier.rush-personalized .cashier-head { visibility: hidden; }
 .cashier .rush-cashier-face { position: absolute; z-index: 3; width: 94%; height: 67%; top: -15%; left: 3%; object-fit: contain; object-position: center bottom; filter: drop-shadow(1px 2px 0 #4e3b2d55); pointer-events: none; }
 .cashier.rush-personalized .cashier-body { background: var(--rush-shirt,#65874e); }
