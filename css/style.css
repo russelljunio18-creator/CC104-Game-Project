@@ -1,20 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
 
 /* ========================================
-   01. ROOT VARIABLES
+   01. ROOT VARIABLES (Warm Wood & Carinderia Palette)
 ======================================== */
 
 :root {
-    --dark-green: #2c1810;
-    --panel-green: #5c3824;
-    --light-green: #4b8f48;
-    --cream: #fff4dd;
-    --gold: #f5b942;
-    --wood: #9e6238;
-    --dark-wood: #472816;
-    --danger: #d64538;
-    --border: #b87c4c;
-    --shadow: #21110a;
+    --dark-green: #2c1810;       /* Deep roasted mahogany frame */
+    --panel-green: #5c3824;      /* Warm narra wood panels */
+    --light-green: #4b8f48;      /* Fresh calamansi / pandan green */
+    --cream: #fff4dd;            /* Warm sunlit wall & rice cream */
+    --gold: #f5b942;             /* Golden pancit / fiesta yellow */
+    --wood: #9e6238;             /* Medium varnished counter wood */
+    --dark-wood: #472816;        /* Dark timber border & shadow */
+    --danger: #d64538;           /* Sago't Gulaman / fiesta red */
+    --border: #b87c4c;           /* Warm wood trim highlight */
+    --shadow: #21110a;           /* Crisp comic drop shadow */
 }
 
 
@@ -28,11 +28,15 @@
     box-sizing: border-box;
 }
 
+html,
 body {
     min-height: 100vh;
     background: var(--dark-green);
     color: var(--cream);
     font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
     padding: 20px;
 }
 
@@ -59,6 +63,7 @@ select {
 button {
     cursor: pointer;
     transition: 0.15s ease;
+    touch-action: manipulation;
 }
 
 button:not(:disabled):hover {
@@ -214,7 +219,7 @@ summary:focus-visible {
     --person-width: clamp(24px, 5vw, 70px);
 }
 
-/* Custom Banderitas PNG (No old CSS triangles) */
+/* Custom Banderitas PNG */
 .canteen-area::before {
     content: "";
     position: absolute;
@@ -272,12 +277,13 @@ summary:focus-visible {
     position: absolute;
     top: 12%;
     right: 9.5%;
-    width: 4.6%;
+    width: 6.0%;
     aspect-ratio: 130 / 150;
     background: url('../assets/img/gamedesign/wall-fan.png') center / contain no-repeat;
     z-index: 2;
     pointer-events: none;
 }
+
 
 /* ========================================
    08. MENU BOARD
@@ -321,7 +327,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   09. WINDOWS
+   09. WINDOWS (3 Separate Images)
 ======================================== */
 
 .windows {
@@ -330,26 +336,38 @@ summary:focus-visible {
     align-items: center;
     gap: 2.5%;
     flex: 1;
-    height: 82%;
+    height: 87%;
     min-width: 0;
 }
 
 .window {
     position: relative;
-    width: 24%;
+    width: 19%;
     height: 100%;
-    background: url('../assets/img/gamedesign/window.png') center / 100% 100% no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     border: none;
     box-shadow: none;
     overflow: hidden;
 }
 
+.window:nth-child(1) {
+    background-image: url('../assets/img/gamedesign/window-1.png');
+}
+
+.window:nth-child(2) {
+    background-image: url('../assets/img/gamedesign/window-2.png');
+}
+
+.window:nth-child(3) {
+    background-image: url('../assets/img/gamedesign/window-3.png');
+}
+
 .window::before,
 .window::after {
     display: none;
-}
-
-
+}   
 /* ========================================
    10. WALL CLOCK
 ======================================== */
@@ -359,9 +377,10 @@ summary:focus-visible {
     flex-shrink: 0;
     width: 6%;
     aspect-ratio: 1;
-    background: url('../assets/img/gamedesign/wall-clock.png') center / contain no-repeat;
-    border: none;
-    box-shadow: none;
+    background: #fff9eb;
+    border: clamp(3px, 0.45vw, 6px) solid #7d492a;
+    border-radius: 50%;
+    box-shadow: 3px 4px rgba(71, 40, 22, 0.35);
 }
 
 .clock-hour,
@@ -635,7 +654,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   16. CUSTOMER CHARACTER
+   16. CUSTOMER CHARACTER & OUTFIT VARIATIONS
 ======================================== */
 
 .customer {
@@ -657,6 +676,13 @@ summary:focus-visible {
     --hair-color: #2e1d14;
     --pants-color: #364147;
 }
+
+.customer:nth-child(6n + 1) { --shirt-color: #4b8f48; }
+.customer:nth-child(6n + 2) { --shirt-color: #3b7eb8; --hair-color: #211814; }
+.customer:nth-child(6n + 3) { --shirt-color: #d65b45; --hair-color: #5c3824; }
+.customer:nth-child(6n + 4) { --shirt-color: #825ea3; }
+.customer:nth-child(6n + 5) { --shirt-color: #d99b38; }
+.customer:nth-child(6n + 6) { --shirt-color: #3d8c85; }
 
 .customer-character {
     position: relative;
@@ -1164,6 +1190,13 @@ summary:focus-visible {
         9px 9px 0 var(--shadow);
 }
 
+.menu-tagline {
+    margin-top: 20px;
+    margin-bottom: 28px;
+    font-size: clamp(12px, 1.5vw, 16px);
+    color: #f2d5a7;
+}
+
 .menu-start-btn {
     margin-top: 15px;
     padding: 17px 45px;
@@ -1267,6 +1300,13 @@ summary:focus-visible {
 
 .how-to-play-btn { left: 18px; }
 .menu-sound-btn { right: 18px; }
+
+.menu-credit {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #cfa876;
+}
 
 .modal-overlay {
     position: absolute;
@@ -1452,6 +1492,78 @@ kbd {
 
 
 /* ========================================
+   22B. SLIDING DOORS SPLASH OVERLAY (EXTRA SLOW)
+======================================== */
+
+.door-splash {
+    position: absolute;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+    animation: splash-overlay-hide 0.6s ease forwards;
+    animation-delay: 5.5s;
+}
+
+.splash-door {
+    width: 50%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-shadow: inset 0 0 30px rgba(33, 17, 10, 0.55);
+    will-change: transform;
+}
+
+.splash-door.left-door {
+    background-image: url('../assets/img/gamedesign/door-left.png');
+    background-position: right center;
+    border-right: 3px solid var(--dark-wood);
+    animation: slide-left-door 4.2s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+    animation-delay: 1.3s;
+}
+
+.splash-door.right-door {
+    background-image: url('../assets/img/gamedesign/door-right.png');
+    background-position: left center;
+    border-left: 3px solid var(--dark-wood);
+    animation: slide-right-door 4.2s cubic-bezier(0.25, 1, 0.35, 1) forwards;
+    animation-delay: 1.3s;
+}
+
+@keyframes slide-left-door {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes slide-right-door {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes splash-overlay-hide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.start-menu .menu-content {
+    opacity: 0;
+    animation: menu-appear 1s ease-out forwards;
+    animation-delay: 2.8s;
+}
+
+
+/* ========================================
    23. CUSTOMER ANIMATIONS
 ======================================== */
 
@@ -1534,48 +1646,257 @@ kbd {
 
 
 /* ========================================
-   24. RESPONSIVENESS (Aspect Ratio Preserved!)
+   24. RESPONSIVENESS & MOBILE AUTO-LANDSCAPE
 ======================================== */
 
 @media (max-width: 1000px) {
     .game-stats { flex: 1; }
     .game-header { gap: 12px; }
-    .serving-station { flex-direction: column; }
-    .current-order { width: 100%; min-width: 0; }
-    .food-btn { min-height: 85px; }
     .control-panel { flex-wrap: wrap; }
 }
 
-@media (max-width: 600px) {
-    body { padding: 5px; }
-    .game-container { padding: 6px; border-width: 2px; }
-    .game-header { flex-direction: column; padding: 10px; text-align: center; }
-    .game-stats { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-    .stat-box { padding: 6px 3px; }
+/* Compact fit when phone is physically held in landscape */
+@media screen and (max-height: 540px) and (orientation: landscape) {
+    body {
+        padding: 4px;
+        overflow-x: hidden;
+    }
+
+    .game-container {
+        padding: 6px;
+        border-width: 2px;
+        box-shadow: none;
+    }
+
+    .game-header {
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        gap: 8px;
+    }
+
+    .game-title h1 { font-size: 18px; }
+    .game-title p { font-size: 9px; margin-top: 1px; }
+
+    .game-stats {
+        grid-template-columns: repeat(4, minmax(60px, 1fr));
+        gap: 6px;
+    }
+
+    .stat-box { padding: 4px 8px; }
     .stat-box span { font-size: 8px; }
-    .stat-box h2 { font-size: 18px; }
+    .stat-box h2 { font-size: 16px; margin-top: 1px; }
 
-    /* Notice: NO height: 340px override here so the canteen room stays 100% proportional! */
+    .game-layout { gap: 6px; }
+    .canteen-area { --person-width: clamp(20px, 3.8vw, 48px); }
 
-    .serving-station { padding: 8px; gap: 8px; }
-    .food-menu { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .food-btn { min-height: 75px; }
-    .control-panel { flex-direction: column; align-items: stretch; }
-    .game-controls { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .game-controls button { padding: 10px 5px; }
-    .start-menu { align-items: flex-start; padding-top: 100px; }
-    .game-logo { width: 75px; height: 75px; font-size: 43px; }
-    .menu-title { font-size: clamp(28px, 8vw, 42px); letter-spacing: 0; }
+    .serving-station {
+        flex-direction: row;
+        padding: 6px;
+        gap: 8px;
+    }
+
+    .current-order {
+        flex: 0 0 26%;
+        min-width: 145px;
+        padding: 6px 8px;
+    }
+
+    .order-details { min-height: 36px; gap: 6px; }
+    .order-icon { font-size: 24px; }
+    .order-info h3 { font-size: 12px; }
+    .order-info p { font-size: 9px; margin-top: 1px; }
+
+    .food-menu {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .food-btn {
+        min-height: 62px;
+        padding: 6px 4px;
+        border-width: 2px;
+        gap: 4px;
+    }
+
+    .food-icon {
+        width: 30px;
+        font-size: 18px;
+    }
+
+    .food-name { font-size: 11px; }
+    .key-label { font-size: 9px; min-width: 17px; padding: 1px 4px; }
+
+    .control-panel {
+        margin-top: 6px;
+        padding: 6px 10px;
+        gap: 8px;
+    }
+
+    .game-message { font-size: 11px; margin-top: 2px; }
+    .game-controls button { padding: 6px 9px; font-size: 10px; }
+
+    .start-menu { padding: 42px 12px 12px; }
+    .game-logo { width: 52px; height: 52px; font-size: 30px; margin-bottom: 8px; }
+    .menu-title { font-size: 34px; margin: 4px 0; }
+    .menu-start-btn { margin-top: 6px; padding: 10px 26px; font-size: 16px; }
+    .difficulty-section { margin-top: 12px; }
+    .difficulty-options { margin: 8px 0; }
+    .difficulty-btn span { min-width: 90px; padding: 6px 10px; font-size: 12px; }
+}
+
+/* Auto-rotate into landscape on mobile portrait screens */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+    html,
+    body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .game-container {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100dvh;
+        height: 100vw;
+        max-width: none;
+        margin: 0;
+        padding: 6px;
+        border-width: 2px;
+        border-radius: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow-y: auto;
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center center;
+    }
+
+    .game-header {
+        flex-direction: row;
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        gap: 8px;
+    }
+
+    .game-title h1 { font-size: 18px; }
+    .game-title p { font-size: 9px; margin-top: 1px; }
+
+    .game-stats {
+        flex: 0 1 auto;
+        grid-template-columns: repeat(4, minmax(58px, 1fr));
+        gap: 5px;
+    }
+
+    .stat-box { padding: 4px 6px; }
+    .stat-box span { font-size: 8px; }
+    .stat-box h2 { font-size: 15px; margin-top: 1px; }
+
+    .game-layout {
+        flex: 1;
+        min-height: 0;
+        gap: 6px;
+        justify-content: space-between;
+    }
+
+    /* Keep exact 1400/520 design proportions while fitting the rotated viewport */
+    .canteen-area {
+        width: auto;
+        height: 48%;
+        max-width: 100%;
+        margin: 0 auto;
+        aspect-ratio: 1400 / 520;
+        --person-width: clamp(18px, 3.2vh, 42px);
+    }
+
+    .serving-station {
+        flex-direction: row;
+        padding: 6px;
+        gap: 8px;
+    }
+
+    .current-order {
+        flex: 0 0 27%;
+        min-width: 135px;
+        padding: 6px 8px;
+    }
+
+    .order-label { font-size: 9px; }
+    #orderNumber { top: 6px; right: 8px; font-size: 11px; }
+    .order-details { min-height: 34px; gap: 6px; }
+    .order-icon { font-size: 22px; }
+    .order-info h3 { font-size: 12px; }
+    .order-info p { font-size: 9px; margin-top: 1px; }
+    .patience-track { height: 7px; margin-top: 2px; }
+
+    .food-menu {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .food-btn {
+        min-height: 58px;
+        padding: 6px 4px;
+        border-width: 2px;
+        gap: 4px;
+    }
+
+    .food-icon {
+        width: 28px;
+        font-size: 17px;
+    }
+
+    .food-name { font-size: 10px; }
+    .key-label { font-size: 9px; min-width: 16px; padding: 1px 3px; top: 4px; right: 4px; }
+
+    .control-panel {
+        flex-direction: row;
+        align-items: center;
+        margin-top: 6px;
+        padding: 6px 10px;
+        gap: 8px;
+    }
+
+    .message-label { font-size: 8px; }
+    .game-message { font-size: 11px; margin-top: 1px; }
+
+    .game-controls {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+
+    .game-controls button {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    /* Start Menu & Modals inside rotated container */
+    .start-menu {
+        align-items: center;
+        padding: 40px 14px 12px;
+    }
+
+    .game-logo { width: 50px; height: 50px; font-size: 28px; margin-bottom: 8px; }
     .menu-subtitle { font-size: 10px; letter-spacing: 2px; }
-    .menu-start-btn { padding: 15px 25px; }
-    .difficulty-options { gap: 6px; }
-    .difficulty-btn span { min-width: 75px; padding: 9px 7px; font-size: 12px; }
-    .how-to-play-btn, .menu-sound-btn { font-size: 10px; padding: 8px; }
+    .menu-title { font-size: 32px; margin: 4px 0; }
+    .menu-start-btn { margin-top: 6px; padding: 10px 24px; font-size: 15px; }
+    .difficulty-section { margin-top: 12px; }
+    .difficulty-options { margin: 8px 0; gap: 8px; }
+    .difficulty-btn span { min-width: 85px; padding: 6px 10px; font-size: 11px; }
+    #difficultyDescription { margin-top: 6px; font-size: 11px; }
+    .how-to-play-btn, .menu-sound-btn { top: 10px; padding: 6px 10px; font-size: 10px; }
     .how-to-play-btn { left: 10px; }
     .menu-sound-btn { right: 10px; }
-    .modal-content { padding: 15px; }
-    .modal-content h2 { font-size: 22px; }
-    .result-controls { flex-direction: column; }
+
+    .modal-overlay { padding: 10px; }
+    .modal-content { padding: 14px; }
+    .modal-content h2 { font-size: 20px; margin-bottom: 10px; }
+    .result-stats { margin: 12px 0; gap: 8px; }
+    .result-box { padding: 8px; }
+    .result-box h3 { font-size: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
