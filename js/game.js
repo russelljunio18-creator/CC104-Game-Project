@@ -159,10 +159,22 @@ $(document).ready(function () {
     // 05. CUSTOMER APPEARANCE
     // ========================================
 
+    const shirtColors = ["#4b8f48", "#3b7eb8", "#d65b45", "#825ea3", "#d99b38", "#3d8c85"];
+    const hairColors  = ["#2e1d14", "#211814", "#5c3824"];
+    const skinColors  = ["#f0be96", "#d9a27a", "#b97f5a", "#8d5a3c"];
+
+    function randomItem(list) {
+        return list[Math.floor(Math.random() * list.length)];
+    }
+
     // ========================================
     // 06. DIFFICULTY SELECTION
     // ========================================
     
+    $('input[name="difficulty"]').on("change", function () {
+        const chosen = $(this).val();   // "easy", "normal", "hard"
+        $("#difficultyDescription").text(difficulties[chosen].description);
+    });
 
     //trabaho ni fred(7-8)
     // ========================================
@@ -522,6 +534,13 @@ if (score >= TARGET_SCORE) {
     // 16. FORMAT GAME TIMER
     // ========================================
 
+    function formatTime(seconds) {
+        const total = Math.ceil(seconds);
+        const min = Math.floor(total / 60);
+        const sec = total % 60;
+        return String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+    }
+
     // ========================================
     // 17. UPDATE CURRENT ORDER
     // ========================================
@@ -534,6 +553,9 @@ if (score >= TARGET_SCORE) {
     // 19. COUNTER MESSAGES
     // ========================================
 
+    function setMessage(text) {
+        $("#gameMessage").text(text);
+    }
 
 
     //trabaho ni fred(20-24)
