@@ -80,30 +80,31 @@ $(document).ready(function () {
             id: "siomai",
             name: "Siomai Rice",
             icon: "🍚",
-            image: "assets/img/food/siomai"
+            image: "assets/img/product/siomai-rice"
         },
         {
             id: "adobo",
             name: "Chicken Adobo",
             icon: "🍗",
-            image: "assets/img/food/adobo"
+            image: "assets/img/product/chicken-adobo"
         },
         {
             id: "pancit",
             name: "Pancit Canton",
             icon: "🍜",
-            image: "assets/img/food/pancit"
+            image: "assets/img/product/pancit-canton"
         },
         {
             id: "gulaman",
             name: "Sago't Gulaman",
             icon: "🥤",
-            image: "assets/img/food/gulaman"
+            image: "assets/img/product/sago-gulaman"
         }
     ];
 
-    // Food pictures live in assets/img/food/ and are named after the food id
-    // (siomai, adobo, pancit, gulaman). .png is tried first, then .jpg.
+    // Food pictures live in assets/img/product/ (see the "image" of each food:
+    // siomai-rice, chicken-adobo, pancit-canton, sago-gulaman).
+    // .png is tried first, then .jpg.
     // If no picture is found, the emoji icon above is shown instead.
     const FOOD_IMAGE_TYPES = [".png", ".jpg"];
 
