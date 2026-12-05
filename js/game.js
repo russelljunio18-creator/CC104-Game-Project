@@ -79,24 +79,66 @@ $(document).ready(function () {
         {
             id: "siomai",
             name: "Siomai Rice",
-            icon: "🍚"
+            icon: "🍚",
+            image: "assets/img/food/siomai"
         },
         {
             id: "adobo",
             name: "Chicken Adobo",
-            icon: "🍗"
+            icon: "🍗",
+            image: "assets/img/food/adobo"
         },
         {
             id: "pancit",
             name: "Pancit Canton",
-            icon: "🍜"
+            icon: "🍜",
+            image: "assets/img/food/pancit"
         },
         {
             id: "gulaman",
             name: "Sago't Gulaman",
-            icon: "🥤"
+            icon: "🥤",
+            image: "assets/img/food/gulaman"
         }
     ];
+
+    // Food pictures live in assets/img/food/ and are named after the food id
+    // (siomai, adobo, pancit, gulaman). .png is tried first, then .jpg.
+    // If no picture is found, the emoji icon above is shown instead.
+    const FOOD_IMAGE_TYPES = [".png", ".jpg"];
+
+    function setFoodIcon($target, food) {
+        // Already showing this food: do nothing (stops flicker on every update)
+        if ($target.attr("data-food-shown") === food.id) {
+            return;
+        }
+        $target.attr("data-food-shown", food.id);
+
+        const $img = $("<img>", {
+            class: "food-img",
+            alt: food.name,
+            title: food.name,
+            draggable: false
+        });
+        let tryIndex = 0;
+
+        $img.on("error", function () {
+            tryIndex++;
+            if (tryIndex < FOOD_IMAGE_TYPES.length) {
+                this.src = food.image + FOOD_IMAGE_TYPES[tryIndex];
+            } else {
+                $target.empty().text(food.icon);   // no picture: use the emoji
+            }
+        });
+
+        $target.empty().append($img);
+        $img.attr("src", food.image + FOOD_IMAGE_TYPES[0]);
+    }
+
+    // Put the pictures on the four food buttons
+    foods.forEach(function (food) {
+        setFoodIcon($('.food-btn[data-food="' + food.id + '"] .food-icon'), food);
+    });
 
 
     // ========================================
@@ -306,7 +348,7 @@ $(document).ready(function () {
     function buildCustomer(customer) {
         const $el = $($("#customerTemplate").html().trim());
 
-        $el.find(".customer-order-icon").text(customer.food.icon).attr("title", customer.food.name);
+        setFoodIcon($el.find(".customer-order-icon"), customer.food);
         $el.find(".customer-number").text(padNumber(customer.id));
 
         // Random colours from section 5
@@ -664,7 +706,7 @@ if (score >= TARGET_SCORE) {
 
         if (!front) {
             $("#orderNumber").text("#---");
-            $("#orderIcon").text("🍽️");
+            $("#orderIcon").removeAttr("data-food-shown").text("🍽️");
             $("#orderName").text("No Customer");
             $("#orderStatus").text("Waiting for customers...");
             $("#currentPatience").css({ width: "0%", background: "" });
@@ -674,7 +716,7 @@ if (score >= TARGET_SCORE) {
         const left = front.patience / front.maxPatience;   // 1 = full, 0 = walks out
 
         $("#orderNumber").text(padNumber(front.id));
-        $("#orderIcon").text(front.food.icon);
+        setFoodIcon($("#orderIcon"), front.food);
         $("#orderName").text(front.food.name);
         $("#orderStatus").text(
             left < ANGRY_AT ? "Hurry! About to walk out!" :

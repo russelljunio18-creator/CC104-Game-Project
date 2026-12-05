@@ -1906,3 +1906,27 @@ kbd {
     }
     .customer { transition: none; }
 }
+/* ========================================
+   FOOD PICTURES
+   (images from assets/img/food/, sized to fit
+   wherever the emoji used to be)
+   ======================================== */
+
+.food-img {
+    display: block;
+    width: 1.4em;
+    height: 1.4em;
+    object-fit: cover;
+    border-radius: 50%;
+    pointer-events: none;
+    user-select: none;
+}
+
+.food-icon {
+    overflow: hidden;
+}
+
+.food-icon .food-img {
+    width: 100%;
+    height: 100%;
+}
