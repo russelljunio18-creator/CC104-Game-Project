@@ -707,11 +707,12 @@ summary:focus-visible {
     left: 23%;
     right: 12.5%;
     bottom: 5%;
-    height: 56%;
-    z-index: 5;
+    height: 54%;
+    z-index: 7;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    overflow: visible;
 }
 
 .customer-queue {
@@ -722,7 +723,7 @@ summary:focus-visible {
     align-items: flex-end;
     width: 100%;
     min-height: 0;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .queue-path {
@@ -770,6 +771,7 @@ summary:focus-visible {
 
 .customer {
     position: absolute;
+    z-index: 7;
     bottom: 0;
     left: 100%;
     width: calc(100% / 6);
@@ -781,6 +783,7 @@ summary:focus-visible {
     padding-bottom: 4px;
     transition: left 0.55s ease-in-out;
     will-change: left;
+    overflow: visible;
 
     --shirt-color: #4b8f48;
     --skin-color: #f0be96;
@@ -798,7 +801,8 @@ summary:focus-visible {
 .customer-character {
     position: relative;
     width: var(--person-width);
-    max-width: 85%;
+    max-width: 82%;
+    max-height: 58%;
     aspect-ratio: 0.58;
     z-index: 2;
 }
@@ -911,6 +915,7 @@ summary:focus-visible {
 
 .order-bubble {
     position: relative;
+    z-index: 8;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -920,7 +925,7 @@ summary:focus-visible {
     background: #ffffff;
     border: 2px solid var(--dark-wood);
     border-radius: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     box-shadow: 2px 3px rgba(71, 40, 22, 0.25);
 }
 
@@ -935,17 +940,23 @@ summary:focus-visible {
 }
 
 .customer-order-icon {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
     font-size: clamp(12px, 2.2vw, 30px);
 }
 
 .customer-patience {
+    position: relative;
+    z-index: 8;
     width: 75%;
     max-width: 65px;
     height: 7px;
     background: #a36c58;
     border: 1px solid var(--dark-wood);
     border-radius: 4px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     overflow: hidden;
 }
 
@@ -1047,6 +1058,11 @@ summary:focus-visible {
 }
 
 .order-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
     font-size: 34px;
 }
 
@@ -1085,7 +1101,7 @@ summary:focus-visible {
 
 
 /* ========================================
-20. FOOD MENU BUTTONS
+20. FOOD MENU BUTTONS & FOOD PNGS
 ======================================== */
 
 .food-menu {
@@ -1130,11 +1146,30 @@ summary:focus-visible {
     border: 2px solid #cfa876;
     border-radius: 50%;
     box-shadow: 0 3px 0 #cfa876;
+    overflow: hidden;
     transition: transform 0.2s ease;
 }
 
 .food-btn:not(:disabled):hover .food-icon {
     transform: scale(1.08);
+}
+
+.food-png {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+.order-bubble .food-png {
+    width: 76%;
+    height: 76%;
+}
+
+.order-icon .food-png {
+    width: 84%;
+    height: 84%;
 }
 
 .food-name {
@@ -1792,7 +1827,27 @@ kbd {
     .stat-box h2 { font-size: 16px; margin-top: 1px; }
 
     .game-layout { gap: 6px; }
-    .canteen-area { --person-width: clamp(20px, 3.8vw, 48px); }
+
+    .canteen-area {
+        --person-width: clamp(16px, 2.8vh, 38px);
+    }
+
+    .order-bubble {
+        width: 64%;
+        max-width: 40px;
+        margin-bottom: 3px;
+    }
+
+    .customer-order-icon {
+        font-size: clamp(11px, 2.2vh, 20px);
+    }
+
+    .customer-patience {
+        width: 68%;
+        max-width: 42px;
+        height: 5px;
+        margin-bottom: 2px;
+    }
 
     .serving-station {
         flex-direction: row;
@@ -1912,7 +1967,24 @@ kbd {
         max-width: 100%;
         margin: 0 auto;
         aspect-ratio: 1400 / 520;
-        --person-width: clamp(18px, 3.2vh, 42px);
+        --person-width: clamp(16px, 2.8vh, 38px);
+    }
+
+    .order-bubble {
+        width: 64%;
+        max-width: 40px;
+        margin-bottom: 3px;
+    }
+
+    .customer-order-icon {
+        font-size: clamp(11px, 2.2vh, 20px);
+    }
+
+    .customer-patience {
+        width: 68%;
+        max-width: 42px;
+        height: 5px;
+        margin-bottom: 2px;
     }
 
     .serving-station {
