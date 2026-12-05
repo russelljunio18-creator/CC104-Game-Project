@@ -600,6 +600,30 @@ if (score >= TARGET_SCORE) {
     // 14. FOOD BUTTON EVENTS
     // ========================================
 
+    $(".food-btn").on("click", function () {
+        serveCustomer($(this).attr("data-food"));  
+    });
+
+    $(document).on("keydown", function (event) {
+        if (event.repeat) return;   
+
+        if (event.key === " ") {
+            if (gameState === "running" || gameState === "paused") {
+                event.preventDefault();   
+                togglePause();            
+            }
+            return;
+        }
+
+        const keyNumber = Number(event.key);   
+        if (keyNumber >= 1 && keyNumber <= 4) {
+            const $btn = $(".food-btn").eq(keyNumber - 1);
+            if (!$btn.prop("disabled")) {
+                serveCustomer($btn.attr("data-food"));
+            }
+        }
+    });
+
     // ========================================
     // 15. UPDATE GAME INTERFACE
     // ========================================
@@ -613,6 +637,7 @@ if (score >= TARGET_SCORE) {
         $("#timer").text(formatTime(timeLeft));
         $("#queueCount").text(queue.getItems().length);
         $("#missed").text(String(missed).padStart(2, "0"));
+        $(".food-btn").prop("disabled", gameState !== "running");
 
         updateOrderPanel();
         updatePatienceBars();
@@ -885,8 +910,40 @@ if (score >= TARGET_SCORE) {
     }
 
     // trabaho ni russ(25-27)
+    // ========================================
+    // 25. START MENU BUTTONS
+    // ========================================
 
+    $("#startBtn").on("click", function () {
+        openPlayerSelect(startGame);
+    });
 
+    $("#howToPlayBtn").on("click", function () {
+        $("#howToPlayModal").prop("hidden", false);
+    });
+
+    $("#closeHowToPlayBtn").on("click", function () {
+        $("#howToPlayModal").prop("hidden", true);
+    });
+
+    // ========================================
+    // 26. CONTROL PANEL & PAUSE SCREEN BUTTONS
+    // ========================================
+
+    $("#pauseBtn").on("click", togglePause);
+    $("#restartBtn").on("click", startGame);
+    $("#menuBtn").on("click", showMainMenu);
+
+    $("#resumeBtn").on("click", resumeGame);
+    $("#pauseRestartBtn").on("click", startGame);
+    $("#pauseMenuBtn").on("click", showMainMenu);
+
+    // ========================================
+    // 27. GAME OVER BUTTONS
+    // ========================================
+
+    $("#playAgainBtn").on("click", startGame);
+    $("#resultMenuBtn").on("click", showMainMenu);
 
     //trabaho ni fred(28-29)
     // ========================================
@@ -1002,10 +1059,18 @@ if (score >= TARGET_SCORE) {
     // 30. AUTO-PAUSE WHEN LEAVING THE TAB
     // ========================================
 
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            pauseGame();   // Fred's pauseGame only pauses if running
+        }
+    });
+
     // ========================================
     // 31. INITIALIZE GAME
     // ========================================
 
+    showMainMenu();
+    $('input[name="difficulty"]:checked').trigger("change");   // show the description of the default difficulty
 
 });
 
