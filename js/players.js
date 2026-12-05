@@ -90,6 +90,13 @@ function closePlayerSelect() {
     $("#rushPlayerSelect").prop("hidden", true);
 }
 
+const PlayerSelection = {
+    reset: function () {
+        onPlayerChosen = null;   // forget the old "after pick" callback
+        closePlayerSelect();     // hide the picker if it's open
+    }
+};
+
 $(function () {
     buildPlayerSelect();
 
