@@ -1,28 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
 
 /* ========================================
-   01. ROOT VARIABLES (Warm Wood & Carinderia Palette)
+1. ROOT VARIABLES (Warm Wood & Carinderia Palette)
 ======================================== */
 
 :root {
-    --dark-green: #2c1810;       /* Deep roasted mahogany frame */
-    --panel-green: #5c3824;      /* Warm narra wood panels */
-    --light-green: #4b8f48;      /* Fresh calamansi / pandan green */
-    --cream: #fff4dd;            /* Warm sunlit wall & rice cream */
-    --gold: #f5b942;             /* Golden pancit / fiesta yellow */
-    --wood: #9e6238;             /* Medium varnished counter wood */
-    --dark-wood: #472816;        /* Dark timber border & shadow */
-    --danger: #d64538;           /* Sago't Gulaman / fiesta red */
-    --border: #b87c4c;           /* Warm wood trim highlight */
-    --shadow: #21110a;           /* Crisp comic drop shadow */
+    --dark-green: #2c1810;  
+    --panel-green: #5c3824;    
+    --light-green: #4b8f48;    
+    --cream: #fff4dd;         
+    --gold: #f5b942;         
+    --wood: #9e6238;           
+    --dark-wood: #472816;      
+    --danger: #d64538;           
+    --border: #b87c4c;          
+    --shadow: #21110a;          
 }
 
 
 /* ========================================
-   02. GLOBAL SETTINGS
+02. GLOBAL SETTINGS
 ======================================== */
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -91,7 +93,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   03. GAME CONTAINER
+03. GAME CONTAINER
 ======================================== */
 
 .game-container {
@@ -110,7 +112,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   04. GAME HEADER & PLAYER BADGE OVERRIDE
+04. GAME HEADER & PLAYER BADGE OVERRIDE
 ======================================== */
 
 .game-header {
@@ -151,7 +153,7 @@ summary:focus-visible {
     letter-spacing: 1.5px;
 }
 
-/* Matches players.js badge to the warm wood theme */
+
 .rush-player-badge {
     border-color: var(--border) !important;
     color: #ffe396 !important;
@@ -162,7 +164,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   05. GAME STATISTICS
+05. GAME STATISTICS
 ======================================== */
 
 .game-stats {
@@ -195,7 +197,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   06. MAIN GAME LAYOUT & LOCKED STAGE RATIO
+06. MAIN GAME LAYOUT & LOCKED STAGE RATIO
 ======================================== */
 
 .game-layout {
@@ -208,7 +210,7 @@ summary:focus-visible {
     position: relative;
     width: 100%;
     height: auto;
-    aspect-ratio: 1400 / 520; /* Locks exact proportions across all screen sizes */
+    aspect-ratio: 1400 / 520;
     background: #f5e2c1;
     border: 3px solid var(--dark-wood);
     border-radius: 6px;
@@ -219,7 +221,6 @@ summary:focus-visible {
     --person-width: clamp(24px, 5vw, 70px);
 }
 
-/* Custom Banderitas PNG */
 .canteen-area::before {
     content: "";
     position: absolute;
@@ -227,7 +228,7 @@ summary:focus-visible {
     left: 0;
     width: 100%;
     height: 7%;
-    z-index: 3;
+    z-index: 6;
     pointer-events: none;
     background-image: url('../assets/img/gamedesign/banderitas.png');
     background-size: auto 100%;
@@ -235,22 +236,34 @@ summary:focus-visible {
     background-repeat: repeat-x;
 }
 
-/* Custom Karaoke PNG beside Entrance Door */
+
 .canteen-area::after {
     content: "";
     position: absolute;
-    right: 12%;
-    bottom: 34%;
-    width: 9%;
+    right: 12.5%;
+    bottom: 30%;
+    width: 11%;
     aspect-ratio: 0.62;
     background: url('../assets/img/gamedesign/karaoke.png') bottom center / contain no-repeat;
-    z-index: 2;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.queue-area::after {
+    content: "";
+    position: absolute;
+    right: 20%;
+    bottom: 39%;
+    width: 15%;
+    aspect-ratio: 0.58;
+    background: url('../assets/img/gamedesign/singer.png') bottom center / contain no-repeat;
+    z-index: 5;
     pointer-events: none;
 }
 
 
 /* ========================================
-   07. CANTEEN WALL
+07. CANTEEN WALL
 ======================================== */
 
 .canteen-wall {
@@ -259,6 +272,7 @@ summary:focus-visible {
     left: 0;
     width: 100%;
     height: 44%;
+    z-index: 4;
     background:
         url('../assets/img/gamedesign/upper-wall.png') top left / auto 100% repeat-x,
         linear-gradient(180deg, #f7e4c1 0%, #edd3a6 100%);
@@ -271,22 +285,34 @@ summary:focus-visible {
     padding: 2.2% 3% 1.2%;
 }
 
-/* Custom Wall Fan PNG (Upper Right Wall) */
+.canteen-wall::before {
+    content: "";
+    position: absolute;
+    top: 30%;
+    left: 25.8%;
+    width: 6.8%;
+    aspect-ratio: 115 / 155;
+    background: url('../assets/img/gamedesign/pinoy-food-poster.png') center / contain no-repeat;
+    z-index: 6;
+    pointer-events: none;
+}
+
+
 .canteen-wall::after {
     content: "";
     position: absolute;
     top: 12%;
-    right: 9.5%;
+    right: 11.5%;
     width: 6.0%;
     aspect-ratio: 130 / 150;
     background: url('../assets/img/gamedesign/wall-fan.png') center / contain no-repeat;
-    z-index: 2;
+    z-index: 6;
     pointer-events: none;
 }
 
 
 /* ========================================
-   08. MENU BOARD
+08. MENU BOARD
 ======================================== */
 
 .menu-board {
@@ -327,7 +353,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   09. WINDOWS (3 Separate Images)
+09. WINDOWS (3 Separate Images)
 ======================================== */
 
 .windows {
@@ -367,13 +393,16 @@ summary:focus-visible {
 .window::before,
 .window::after {
     display: none;
-}   
+}
+
+
 /* ========================================
-   10. WALL CLOCK
+10. WALL CLOCK
 ======================================== */
 
 .wall-clock {
     position: relative;
+    z-index: 6;
     flex-shrink: 0;
     width: 6%;
     aspect-ratio: 1;
@@ -422,18 +451,18 @@ summary:focus-visible {
 
 
 /* ========================================
-   11. WALL TILES (Wainscot + Checkered Tiles)
+11. WALL TILES (Wainscot + Checkered Tiles)
 ======================================== */
 
 .wall-tiles {
     position: absolute;
     top: 44%;
+    left: 0;
     width: 100%;
     height: 17%;
+    z-index: 2;
+    pointer-events: none;
     background-color: #e6cfa8;
-    background-image:
-        url('../assets/img/gamedesign/wall-wainscot.png'),
-        url('../assets/img/gamedesign/wall-tile.png');
     background-size: auto 100%, 5.7% 72%;
     background-repeat: repeat-x, repeat;
     border-top: none;
@@ -442,23 +471,105 @@ summary:focus-visible {
 
 
 /* ========================================
-   12. CANTEEN FLOOR (Checkered Floor Tiles)
+12. CANTEEN FLOOR (1400x200 Ratio PNG)
 ======================================== */
 
 .canteen-floor {
     position: absolute;
     bottom: 0;
+    left: 0;
     width: 100%;
-    height: 39%;
-    background-color: #d9a773;
-    background-image: url('../assets/img/gamedesign/floor-tile.png');
-    background-size: 5.7% 39.5%;
-    background-repeat: repeat;
+    height: 38.46%; 
+    z-index: 1;
+    pointer-events: none;
+    background-color: #cfa987;
+    background-image: url('../assets/img/gamedesign/canteen-floor.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: bottom center;
 }
 
 
 /* ========================================
-   13. CASHIER STATION & CHARACTER
+12B. 3D RIGHT WALL & CSS DOOR
+======================================== */
+
+.right-3d-wall {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 12.5%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    perspective: 750px;
+    transform-style: preserve-3d;
+    background:
+        linear-gradient(90deg, rgba(33, 17, 10, 0.24) 0%, rgba(33, 17, 10, 0.04) 24%, transparent 100%),
+        linear-gradient(180deg, #eed3a6 0% 44%, #d6b286 44% 61.54%, #cfa987 61.54% 100%);
+    border-left: 3px solid #7d492a;
+    box-shadow: inset 6px 0 14px rgba(33, 17, 10, 0.22);
+}
+
+.css-3d-door {
+    position: absolute;
+    right: 10%;
+    bottom: 6%;
+    width: 68%;
+    height: 54%;
+    transform-style: preserve-3d;
+    transform: rotateY(-14deg);
+}
+
+.css-3d-door-frame {
+    position: absolute;
+    inset: 0;
+    background: #2b2420;
+    border: 4px solid var(--dark-wood);
+    border-radius: 3px 3px 0 0;
+    box-shadow:
+        inset 0 0 10px rgba(0, 0, 0, 0.65),
+        0 4px 0 rgba(33, 17, 10, 0.35);
+}
+
+.css-3d-door-leaf {
+    position: relative;
+    width: 84%;
+    height: 96%;
+    margin: 2% auto 0;
+    background: linear-gradient(180deg, #d8cfc2 0%, #bfb4a4 100%);
+    border: 2px solid var(--dark-wood);
+    border-radius: 2px;
+    transform-origin: left center;
+    transform: perspective(450px) rotateY(-24deg);
+    box-shadow: 3px 4px 8px rgba(33, 17, 10, 0.35);
+}
+
+.css-3d-door-glass {
+    position: absolute;
+    top: 12%;
+    left: 18%;
+    right: 18%;
+    height: 28%;
+    background: linear-gradient(135deg, rgba(225, 238, 245, 0.85) 0%, rgba(168, 190, 204, 0.72) 100%);
+    border: 2px solid #5c3824;
+    border-radius: 2px;
+}
+
+.css-3d-door-handle {
+    position: absolute;
+    right: 14%;
+    top: 52%;
+    width: 14%;
+    height: 7%;
+    background: var(--gold);
+    border: 2px solid var(--dark-wood);
+    border-radius: 2px;
+}
+
+
+/* ========================================
+13. CASHIER STATION & CHARACTER
 ======================================== */
 
 .cashier-station {
@@ -467,7 +578,7 @@ summary:focus-visible {
     left: 2%;
     width: 19%;
     height: 51%;
-    z-index: 3;
+    z-index: 4;
 }
 
 .cashier-sign {
@@ -491,7 +602,7 @@ summary:focus-visible {
     width: 42%;
     max-width: 90px;
     height: 55%;
-    left: 22%;
+    left: 37%;
     bottom: 32%;
     z-index: 2;
 }
@@ -568,14 +679,14 @@ summary:focus-visible {
 
 
 /* ========================================
-   14. COUNTER TABLE (Custom PNG)
+14. COUNTER TABLE (Custom PNG)
 ======================================== */
 
 .counter-table {
     position: absolute;
     bottom: 0;
-    width: 100%;
-    height: 39%;
+    width: 110%;
+    height: 85%;
     z-index: 4;
     background: url('../assets/img/gamedesign/counter-table.png') bottom center / 100% 100% no-repeat;
 }
@@ -588,16 +699,16 @@ summary:focus-visible {
 
 
 /* ========================================
-   15. CUSTOMER QUEUE AREA
+15. CUSTOMER QUEUE AREA
 ======================================== */
 
 .queue-area {
     position: absolute;
     left: 23%;
-    right: 12%;
+    right: 12.5%;
     bottom: 5%;
     height: 56%;
-    z-index: 4;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -654,7 +765,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   16. CUSTOMER CHARACTER & OUTFIT VARIATIONS
+16. CUSTOMER CHARACTER & OUTFIT VARIATIONS
 ======================================== */
 
 .customer {
@@ -795,7 +906,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   17. CUSTOMER ORDER BUBBLE & PATIENCE
+17. CUSTOMER ORDER BUBBLE & PATIENCE
 ======================================== */
 
 .order-bubble {
@@ -850,42 +961,37 @@ summary:focus-visible {
 
 
 /* ========================================
-   18. ENTRANCE DOOR (Custom PNG)
+18. ENTRANCE SIGN OVERLAY (3D Right Wall)
 ======================================== */
 
 .entrance {
     position: absolute;
-    right: 2%;
-    bottom: 6%;
-    width: 9%;
-    height: 52%;
-    z-index: 2;
+    right: 1.5%;
+    bottom: 61.5%;
+    width: 9.5%;
+    height: auto;
+    z-index: 6;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 4px;
+    justify-content: center;
+    pointer-events: none;
 }
 
 .entrance-sign {
-    background: #472816;
+    display: block !important;
+    width: 100%;
+    padding: 3px 4px;
+    background: #5c3824;
     border: 2px solid var(--border);
     border-radius: 4px;
-    padding: 4px 2px;
-    font-size: clamp(6px, 0.9vw, 12px);
-    text-align: center;
-    font-weight: 800;
     color: #ffe396;
+    font-size: clamp(7px, 0.85vw, 11px);
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 0 var(--dark-wood);
 }
 
-.door {
-    position: relative;
-    height: 85%;
-    width: 100%;
-    background: url('../assets/img/gamedesign/door.png') center / 100% 100% no-repeat;
-    border: none;
-    box-shadow: none;
-}
-
+.door,
 .door-window,
 .door-handle {
     display: none !important;
@@ -893,7 +999,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   19. SERVING STATION & CURRENT ORDER
+19. SERVING STATION & CURRENT ORDER
 ======================================== */
 
 .serving-station {
@@ -979,7 +1085,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   20. FOOD MENU BUTTONS
+20. FOOD MENU BUTTONS
 ======================================== */
 
 .food-menu {
@@ -1063,7 +1169,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   21. CONTROL PANEL
+21. CONTROL PANEL
 ======================================== */
 
 .control-panel {
@@ -1121,7 +1227,7 @@ summary:focus-visible {
 
 
 /* ========================================
-   22. START MENU & MODALS
+22. START MENU & MODALS
 ======================================== */
 
 .start-menu {
@@ -1564,7 +1670,7 @@ kbd {
 
 
 /* ========================================
-   23. CUSTOMER ANIMATIONS
+23. CUSTOMER ANIMATIONS
 ======================================== */
 
 .customer.entering { animation: customer-enter 0.45s ease-out; }
@@ -1631,7 +1737,7 @@ kbd {
 
 .customer.departing {
     pointer-events: none;
-    z-index: 5;
+    z-index: 6;
 }
 
 .customer.angry .order-bubble {
@@ -1646,7 +1752,7 @@ kbd {
 
 
 /* ========================================
-   24. RESPONSIVENESS & MOBILE AUTO-LANDSCAPE
+24. RESPONSIVENESS & MOBILE AUTO-LANDSCAPE
 ======================================== */
 
 @media (max-width: 1000px) {
@@ -1655,7 +1761,6 @@ kbd {
     .control-panel { flex-wrap: wrap; }
 }
 
-/* Compact fit when phone is physically held in landscape */
 @media screen and (max-height: 540px) and (orientation: landscape) {
     body {
         padding: 4px;
@@ -1744,7 +1849,7 @@ kbd {
     .difficulty-btn span { min-width: 90px; padding: 6px 10px; font-size: 12px; }
 }
 
-/* Auto-rotate into landscape on mobile portrait screens */
+
 @media screen and (max-width: 900px) and (orientation: portrait) {
     html,
     body {
@@ -1801,7 +1906,6 @@ kbd {
         justify-content: space-between;
     }
 
-    /* Keep exact 1400/520 design proportions while fitting the rotated viewport */
     .canteen-area {
         width: auto;
         height: 48%;
@@ -1873,7 +1977,7 @@ kbd {
         font-size: 10px;
     }
 
-    /* Start Menu & Modals inside rotated container */
+
     .start-menu {
         align-items: center;
         padding: 40px 14px 12px;
